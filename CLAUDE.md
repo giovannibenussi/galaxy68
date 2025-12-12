@@ -1,0 +1,90 @@
+# Epomaker Galaxy68 QMK Firmware - Notes
+
+## Important Configuration Notes
+
+### Keyboard Layout Adjustments
+The Epomaker Galaxy68 physical keyboard has a different key layout than the standard QMK TKL layout. When creating custom layers with special characters:
+
+- **Keys must be shifted one column to the left** compared to standard layouts
+- This was discovered when adapting layer 4 - the curly braces, parentheses, and other symbols needed to be positioned differently to match the physical keyboard
+- Example: In layer 4, special characters like `KC_LEFT_CURLY_BRACE` and `KC_RIGHT_CURLY_BRACE` are positioned starting at column 5-6 instead of the typical 6-7
+
+### Custom Layers
+The firmware now supports 9 layers (0-8):
+- **Layer 0**: Default QWERTY with home row mods
+- **Layer 1**: Alternative layout
+- **Layer 2**: Function layer (Fn key layer)
+- **Layer 3**: Alternative function layer
+- **Layer 4**: Symbol layer (parentheses, curly braces, angle brackets, etc.)
+- **Layer 5**: Empty/transparent (reserved for future use)
+- **Layer 6**: Empty/transparent (reserved for future use)
+- **Layer 7**: Number pad layer (shifted one column left)
+- **Layer 8**: Navigation and media controls (shifted one column left)
+
+### Flashing Process
+The Epomaker Galaxy68 uses a **mass storage bootloader** (not standard DFU):
+- Keyboard mounts as a USB drive called "NO NAME" when in bootloader mode
+- DO NOT use QMK Toolbox microcontroller selection dropdown
+- Flash by copying the .bin file directly to the mounted drive
+
+## Commands Reference
+
+### Build and Flash (Single Command)
+```bash
+qmk compile -kb epomaker/galaxy68 -km via && cp epomaker_galaxy68_via.bin "/Volumes/NO NAME/FLASH.BIN"
+```
+
+### Build Only
+```bash
+qmk compile -kb epomaker/galaxy68 -km via
+```
+
+### Flash Only (after building)
+```bash
+cp epomaker_galaxy68_via.bin "/Volumes/NO NAME/FLASH.BIN"
+```
+
+### Alternative: Manual Flash via Finder
+1. Put keyboard in bootloader mode
+2. Open the "NO NAME" drive in Finder
+3. Copy `epomaker_galaxy68_via.bin` to the drive
+4. Rename it to `FLASH.BIN`
+5. Keyboard will automatically flash and reboot
+
+## Technical Details
+
+### Processor
+- **MCU**: FS026 (custom processor)
+- **Bootloader**: Custom (mass storage type)
+- **Board**: FS026
+
+### Configuration Files Modified
+- `keyboards/epomaker/galaxy68/keymaps/via/keymap.c` - Added layers 4-8
+- `keyboards/epomaker/galaxy68/keymaps/via/config.h` - Set `DYNAMIC_KEYMAP_LAYER_COUNT` to 9
+
+### Key Features
+- VIA support (9 layers)
+- Encoder support (rotary encoder for volume)
+- RGB Matrix lighting
+- Bluetooth support (custom)
+- NKRO (forced on)
+
+## Troubleshooting
+
+### Compilation Error: "Number of keymap layers exceeds maximum"
+- Increase `DYNAMIC_KEYMAP_LAYER_COUNT` in `keyboards/epomaker/galaxy68/keymaps/via/config.h`
+- Current value: 9 (supports layers 0-8)
+
+### Flash Error: "FLASH.BIN couldn't be removed"
+- This is expected behavior with the mass storage bootloader
+- The file is automatically deleted after flashing
+- If flashing seems stuck, unplug and replug the keyboard
+
+### Keys Not Matching Physical Layout
+- Remember to shift special characters one column to the left
+- Reference layer 4 as an example of the proper positioning
+- Test each layer thoroughly after creating it
+
+## Layer Activation
+- **Layer 4**: Hold V key (LT(4, KC_V) on layer 0)
+- **Layers 7-8**: Configure layer tap or momentary keys as needed
