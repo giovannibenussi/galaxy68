@@ -36,8 +36,10 @@ qmk compile -kb epomaker/galaxy68 -km via && cp epomaker_galaxy68_via.bin "/Volu
 
 ### Build Only
 ```bash
-qmk compile -kb epomaker/galaxy68 -km via
+qmk compile -kb epomaker/galaxy68 -km via -e SKIP_GIT=yes
 ```
+
+**Note**: The `-e SKIP_GIT=yes` flag is required because the git submodules are not fully initialized, causing build errors related to git describe commands.
 
 ### Flash Only (after building)
 ```bash
