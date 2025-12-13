@@ -22,7 +22,11 @@ enum custom_keycodes {
     TMUX_LIST,
     VIM_PREVIOUS_TAB,
     VIM_NEXT_TAB,
+    UI_COMBO_A,  // Alternative to combo: custom keycode for U+I → A
 };
+
+// Combos are not supported on Epomaker Galaxy68 (causes boot failure)
+// Use the alternative tap-dance or custom macro approach instead
 
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -67,6 +71,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // The base galaxy68.c file already defines process_record_user() and calls this function
 // Using process_record_user() here will cause a "multiple definition" linker error
 bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
+    // Handle custom keycodes
     if (record->event.pressed) {
         switch (keycode) {
             case TMUX_PREVIOUS_WINDOW:
@@ -84,7 +89,6 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
             case VIM_NEXT_TAB:
                 SEND_STRING("gt");
                 return false;
-
         }
     }
     return true;

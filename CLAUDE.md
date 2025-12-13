@@ -72,6 +72,17 @@ To add custom keycodes without causing multiple definition errors:
 3. The base `galaxy68.c` file automatically calls `process_record_keymap()` before handling USB/power management
 4. This allows custom keycodes to work while preserving the keyboard's built-in functionality
 
+### Combo Support
+**Combos are NOT supported on the Epomaker Galaxy68** - they cause boot failure.
+- QMK's combo feature is incompatible with the Epomaker custom firmware/bootloader
+- Enabling `COMBO_ENABLE = yes` causes the keyboard to fail to boot (even with increased EEPROM)
+- Tested with EEPROM sizes from 1152 to 2048 bytes - all configurations fail
+- **Alternative solutions for chord-like input:**
+  - Use layer-tap (LT) keys for accessing special characters
+  - Use tap-dance (if supported)
+  - Create custom keycodes that detect simultaneous key presses manually
+  - Use VIA to remap keys dynamically
+
 ### Key Features
 - VIA support (9 layers)
 - Encoder support (rotary encoder for volume)
