@@ -20,6 +20,8 @@ enum custom_keycodes {
     TMUX_PREVIOUS_WINDOW = SAFE_RANGE,
     TMUX_PREVIOUS,
     TMUX_LIST,
+    VIM_PREVIOUS_TAB,
+    VIM_NEXT_TAB,
 };
 
 
@@ -27,7 +29,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [0] = LAYOUT_tkl_ansi(
         QK_GESC, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,     KC_6,     KC_7,    KC_8,    KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,  KC_DEL,   KC_END,   KC_MUTE,
         KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,     KC_Y,     KC_U,    KC_I,    KC_O,     KC_P,     KC_LBRC,  KC_RBRC,  KC_BSLS,  KC_PGUP,  KC_PGDN,
-        LT(2, KC_GRAVE), LCMD_T(KC_A), LCTL_T(KC_S), LOPT_T(KC_D),    LSFT_T(KC_F), KC_G,     KC_H,    LSFT_T(KC_J), LOPT_T(KC_K), LCTL_T(KC_L),     KC_BSPC,  KC_QUOT,            KC_ENT,
+        LT(2, KC_GRAVE), LCMD_T(KC_A), LCTL_T(KC_S), LOPT_T(KC_D),    LSFT_T(KC_F), KC_G,     KC_H,    LSFT_T(KC_J), LOPT_T(KC_K), LCTL_T(KC_L),     LCMD_T(KC_BACKSPACE),  KC_QUOT,            KC_ENT,
         KC_LSFT,          KC_Z,    KC_X,    KC_C,    LT(4, KC_V),     KC_B,     LT(4, KC_N),    KC_M,    KC_COMM,  KC_DOT,   KC_SLSH,            KC_RSFT,  KC_UP,
         KC_LCTL, KC_LALT, KC_LGUI,                   KC_SPC,                               KC_RALT,  MO(3),              KC_RCTL,  KC_LEFT,  KC_DOWN,  KC_RGHT
     ),
@@ -55,7 +57,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [4] = LAYOUT_tkl_ansi(
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_LEFT_PAREN, KC_RIGHT_PAREN, KC_MINUS, KC_EQUAL, KC_TRNS, KC_TRNS, TMUX_LIST,  KC_TRNS,  KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_ASTERISK, KC_ASTERISK, KC_LEFT_CURLY_BRACE, KC_RIGHT_CURLY_BRACE, KC_QUOTE, TMUX_PREVIOUS, KC_TRNS,            KC_TRNS,
+        KC_TRNS, KC_TRNS, KC_TRNS, VIM_PREVIOUS_TAB, VIM_NEXT_TAB, KC_ASTERISK, KC_ASTERISK, KC_LEFT_CURLY_BRACE, KC_RIGHT_CURLY_BRACE, KC_QUOTE, TMUX_PREVIOUS, KC_TRNS,            KC_TRNS,
         KC_TRNS,          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_QUESTION, KC_SLASH, KC_LEFT_ANGLE_BRACKET, KC_RIGHT_ANGLE_BRACKET,            KC_TRNS, KC_TRNS,  KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS,                   KC_ENTER,                             KC_TRNS,  KC_TRNS,            KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS
     ),
@@ -75,6 +77,12 @@ bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
                 return false;
             case TMUX_LIST:
                 SEND_STRING(SS_LCTL("s") "s");
+                return false;
+            case VIM_PREVIOUS_TAB:
+                SEND_STRING("gT");
+                return false;
+            case VIM_NEXT_TAB:
+                SEND_STRING("gt");
                 return false;
 
         }
