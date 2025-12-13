@@ -61,8 +61,16 @@ cp epomaker_galaxy68_via.bin "/Volumes/NO NAME/FLASH.BIN"
 - **Board**: FS026
 
 ### Configuration Files Modified
-- `keyboards/epomaker/galaxy68/keymaps/via/keymap.c` - Added layers 4-8
+- `keyboards/epomaker/galaxy68/keymaps/via/keymap.c` - Added layers 4-8, custom keycodes (TMUX_PREVIOUS_WINDOW, TMUX_PREVIOUS)
 - `keyboards/epomaker/galaxy68/keymaps/via/config.h` - Set `DYNAMIC_KEYMAP_LAYER_COUNT` to 9
+- `keyboards/epomaker/galaxy68/galaxy68.c` - Modified to call `process_record_keymap()` from keymap
+
+### Custom Keycode Implementation
+To add custom keycodes without causing multiple definition errors:
+1. Define custom keycodes in `keymap.c` using `enum custom_keycodes { YOUR_CODE = SAFE_RANGE, ... }`
+2. Implement `process_record_keymap()` (NOT `process_record_user()`) in `keymap.c` to handle your custom keycodes
+3. The base `galaxy68.c` file automatically calls `process_record_keymap()` before handling USB/power management
+4. This allows custom keycodes to work while preserving the keyboard's built-in functionality
 
 ### Key Features
 - VIA support (9 layers)

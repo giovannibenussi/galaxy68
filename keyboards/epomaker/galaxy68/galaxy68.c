@@ -17,6 +17,12 @@
 
 #include "../../lib/rdr_lib/rdr_common.h"
 
+// Forward declaration for keymap-specific key handling
+bool process_record_keymap(uint16_t keycode, keyrecord_t *record) __attribute__((weak));
+bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
+    return true;  // Default implementation if not defined in keymap
+}
+
 void matrix_io_delay(void) {
 }
 
@@ -89,9 +95,16 @@ void keyboard_post_init_user(void) {
     User_Keyboard_Post_Init();
 }
 
+// Custom keycodes should be handled in process_record_keymap() in your keymap.c
+// This function calls the keymap handler first, then handles USB/power management
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {   /*键盘只要有按键按下就会调用此函数*/
     Usb_Change_Mode_Delay = 0;                                      /*只要有按键就不会进入休眠*/
     Usb_Change_Mode_Wakeup = false;
+
+    // Call keymap-specific handler first
+    if (!process_record_keymap(keycode, record)) {
+        return false;
+    }
 
     return Key_Value_Dispose(keycode, record);
 }
