@@ -109,3 +109,28 @@ To add custom keycodes without causing multiple definition errors:
 ## Layer Activation
 - **Layer 4**: Hold V key (LT(4, KC_V) on layer 0)
 - **Layers 7-8**: Configure layer tap or momentary keys as needed
+
+## Code Style Guidelines
+
+### Keymap Formatting
+When editing keymap layers in `keymap.c`, maintain consistent column alignment:
+- Each column should be aligned consistently across all rows within a layer
+- Use enough spacing so the longest keycode in each column determines the column width
+- This makes the keymap visually readable and easier to maintain
+- Example format (each column aligned to fit the widest entry in that column):
+```c
+[0] = LAYOUT_tkl_ansi(
+    QK_GESC,         KC_1,         KC_2,         KC_3,          KC_4,          KC_5,        KC_6,        KC_7,                KC_8,
+    KC_TAB,          KC_Q,         KC_W,         KC_E,          KC_R,          KC_T,        KC_Y,        KC_U,                KC_I,
+    LT(2, KC_GRAVE), LCMD_T(KC_A), LCTL_T(KC_S), LOPT_T(KC_D),  LSFT_T(KC_F),  KC_G,        KC_H,        LSFT_T(KC_J),        LOPT_T(KC_K),
+),
+```
+
+## Code Style Guidelines
+
+### Keymap Formatting
+When editing keymap layers in `keymap.c`:
+- Each column should align to its own widest entry within that layer
+- Different columns can have different widths
+- Each row ends with a comma followed by a single space (`, `)
+- This makes the keymap visually readable and aligned per column
